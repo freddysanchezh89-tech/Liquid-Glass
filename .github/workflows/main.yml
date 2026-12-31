@@ -8,7 +8,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q proyecto.zip
+      - run: unzip -q DOC-20261230-WA0240.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -24,3 +24,4 @@ jobs:
         with:
           name: Switch-apk
           path: Glasmio/switchhost/build/outputs/apk/debug/*.apk
+   
