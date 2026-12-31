@@ -1,0 +1,26 @@
+name: Compilar switch
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q proyecto.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: 15859902
+          packages: platform-tools
+      - uses: gradle/actions/setup-gradle@v4
+      - run: sdkmanager 'platforms;android-37.1' 'ndk;27.1.12297006' 'cmake;3.22.1'
+      - run: cd Glasmio && chmod +x gradlew && ./gradlew :switchhost:assembleDebug --console=plain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Switch-apk
+          path: Glasmio/switchhost/build/outputs/apk/debug/*.apk
